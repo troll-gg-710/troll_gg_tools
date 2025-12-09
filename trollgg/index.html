@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TROLL_GG TOOLS | COMMAND CENTER</title>
+  <style>
+    :root{--bg:#0b0f14;--panel:#0f1720;--accent:#00d1ff;--muted:#98a0a6;color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Hiragino Kaku Gothic ProN',Meiryo, sans-serif;background:linear-gradient(180deg,#02050a 0%, #07121a 100%);color:#e6eef6}
+    header{padding:28px 24px;border-bottom:1px solid rgba(255,255,255,0.03);display:flex;align-items:center;gap:18px}
+    .logo{width:64px;height:64px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#6ce3ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#012;box-shadow:0 8px 30px rgba(2,24,36,0.6)}
+    h1{font-size:20px;margin:0}
+    .sub{color:var(--muted);font-size:13px}
+    main{display:flex;gap:20px;padding:24px}
+    nav{width:320px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:12px}
+    .module{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;margin-bottom:10px}
+    .module h3{margin:0 0 8px 0}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#012;text-decoration:none;font-weight:600}
+    .grid{flex:1;display:grid;grid-template-columns:1fr 420px;gap:20px}
+    .panel{background:var(--panel);padding:18px;border-radius:12px;min-height:120px}
+    .terminal{background:#05060a;border-radius:8px;padding:12px;color:#7fd;min-height:140px;white-space:pre-wrap;font-family:Menlo,monospace}
+    .list{display:flex;flex-direction:column;gap:8px}
+    .link-row{display:flex;gap:8px;align-items:center}
+    input[type=file]{display:block}
+    label.range{display:block}
+    footer{padding:20px;color:var(--muted);font-size:13px;text-align:center}
+    @media(max-width:900px){main{flex-direction:column} .grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TG</div>
+    <div>
+      <h1>TROLL_GG TOOLS</h1>
+      <div class="sub">COMMAND CENTER • v1.0</div>
+    </div>
+  </header>
+
+  <main>
+    <nav>
+      <div class="module">
+        <h3>MODULES</h3>
+        <div class="list">
+          <div>0 · BG REMOVER</div>
+          <div>1 · Image Resizer</div>
+          <div>2 · Image Upscaler</div>
+          <div>3 · Format Shifter</div>
+          <div>4 · YT To MP3/MP4</div>
+          <div>5 · Video Size Trimmer</div>
+          <div>6 · Webhook Builder</div>
+        </div>
+      </div>
+
+      <div class="module">
+        <h3>SYSTEM UTILITIES</h3>
+        <div class="link-row"><a class="btn" href="https://discord.gg/" target="_blank">DISCORD JOIN</a><a class="btn" href="https://troll_gg.vercel.app" target="_blank">WEBSITE</a></div>
+      </div>
+
+      <div class="module">
+        <h3>ASSET GUARD</h3>
+        <p class="sub">Video/Image watermarking (client-side demo)</p>
+        <div style="margin-top:8px">
+          <button id="open-watermark" class="btn">OPEN WATERMARK TOOL</button>
+        </div>
+      </div>
+
+    </nav>
+
+    <section class="grid">
+      <div>
+        <div class="panel">
+          <div class="terminal" id="terminal">INITIALIZING... 0%</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:12px">
+          <div class="panel" style="flex:1">
+            <h3>VISUAL MODULES</h3>
+            <p class="sub">簡易デモ — 画像をアップロードしてサンプル処理を試せます。</p>
+            <div style="margin-top:8px">
+              <input id="fileinput" type="file" accept="image/*" />
+              <div id="preview" style="margin-top:8px"></div>
+              <div style="margin-top:8px" class="link-row">
+                <button id="bgremove" class="btn">BG REMOVER (demo)</button>
+                <button id="resize" class="btn">Image Resizer</button>
+                <button id="upscale" class="btn">Upscale (placeholder)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>MEDIA ENGINE</h3>
+            <p class="sub">動画／音声ツールはサーバー側処理が必要です — ここではUIのみ提供。</p>
+            <div style="margin-top:10px">
+              <div class="link-row"><a class="btn" href="#">YT → MP4/MP3</a><a class="btn" href="#">Trim Video</a></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h3>WATERMARK • ASSET GUARD</h3>
+          <p class="sub">PNG をアップロードして、透過ウォーターマークを重ねます（クライアント側）</p>
+          <label>Upload PNG <input id="watermarkFile" type="file" accept="image/png" /></label>
+          <label>Upload Target <input id="targetFile" type="file" accept="image/*,video/*" /></label>
+          <label class="range">Opacity <input id="opacity" type="range" min="0" max="1" step="0.01" value="0.6" /></label>
+          <label>Scale <input id="scale" type="range" min="0.1" max="2" step="0.01" value="0.6" /></label>
+          <div style="margin-top:8px"><button id="applyWatermark" class="btn">EXPORT (client)</button></div>
+          <canvas id="outCanvas" style="width:100%;margin-top:8px;background:#06111a;border-radius:6px"></canvas>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h3>SOURCE</h3>
+          <p class="sub">Client-side demo only. No files are uploaded to any server in this demo.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    © TROLL_GG • Command Center — Client-side demo only
+  </footer>
+
+  <script>
+    // fake init
+    const term = document.getElementById('terminal');
+    let pct=0; const iv=setInterval(()=>{pct+=Math.random()*6; if(pct>=100){pct=100; clearInterval(iv)} term.textContent=`INITIALIZING... ${Math.floor(pct)}%`;},180);
+
+    // preview
+    const fileInput=document.getElementById('fileinput');
+    const preview=document.getElementById('preview');
+    fileInput.addEventListener('change',e=>{
+      const f=e.target.files[0]; if(!f) return; const url=URL.createObjectURL(f);
+      preview.innerHTML=`<img src="${url}" style="max-width:100%;border-radius:8px;display:block"/>`;
+    });
+
+    // simple bg remove effect (desaturate + blur as placeholder)
+    document.getElementById('bgremove').addEventListener('click',()=>{
+      if(!fileInput.files[0]){alert('先に画像を選んでください');return}
+      const imgEl = preview.querySelector('img');
+      imgEl.style.filter='grayscale(1) blur(2px)';
+      term.textContent+='\nBG removal (demo) applied.';
+    });
+
+    document.getElementById('resize').addEventListener('click',()=>{
+      if(!fileInput.files[0]){alert('先に画像を選んでください');return}
+      const imgEl = preview.querySelector('img');
+      imgEl.style.width='320px';
+      term.textContent+='\nImage resized to 320px (demo).';
+    });
+
+    // watermark export
+    const wmInput=document.getElementById('watermarkFile');
+    const targetInput=document.getElementById('targetFile');
+    const outCanvas=document.getElementById('outCanvas');
+    document.getElementById('applyWatermark').addEventListener('click',async ()=>{
+      const wm=wmInput.files[0]; const tgt=targetInput.files[0];
+      if(!wm||!tgt){alert('ウォーターマークと対象ファイルを両方選んでください');return}
+      const wmUrl=URL.createObjectURL(wm); const tgtUrl=URL.createObjectURL(tgt);
+      const img = new Image(); img.src=tgtUrl; await img.decode();
+      outCanvas.width=img.naturalWidth; outCanvas.height=img.naturalHeight; const ctx=outCanvas.getContext('2d'); ctx.clearRect(0,0,outCanvas.width,outCanvas.height); ctx.drawImage(img,0,0);
+      const wmImg=new Image(); wmImg.src=wmUrl; await wmImg.decode();
+      const opacity=parseFloat(document.getElementById('opacity').value);
+      const scale=parseFloat(document.getElementById('scale').value);
+      const w=wmImg.naturalWidth*scale; const h=wmImg.naturalHeight*scale;
+      ctx.globalAlpha=opacity; ctx.drawImage(wmImg, outCanvas.width - w - 20, outCanvas.height - h - 20, w, h); ctx.globalAlpha=1.0;
+      term.textContent+='\nWatermark exported to canvas.';
+      // create download link
+      const a=document.createElement('a'); a.href=outCanvas.toDataURL('image/png'); a.download='trollgg_export.png'; a.textContent='Download exported image'; a.style.display='block'; a.style.marginTop='8px'; outCanvas.parentElement.appendChild(a);
+    });
+
+    document.getElementById('open-watermark').addEventListener('click',()=>{
+      window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
